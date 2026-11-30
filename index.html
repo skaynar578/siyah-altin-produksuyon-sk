@@ -2513,6 +2513,22 @@ const footerDesc=document.getElementById("footerDesc");
 const footerContacts=document.getElementById("footerContacts");
 const visitorCounter=document.getElementById("visitorCounter");
 
+// ZİYARETÇİ SAYACI
+const visitorCount=document.getElementById("visitorCount");
+let totalVisitors=Number(localStorage.getItem("sk_total_visitors_v1"));
+
+if(!Number.isFinite(totalVisitors) || totalVisitors<12550){
+    totalVisitors=12550;
+}
+
+if(!sessionStorage.getItem("sk_visitor_counted")){
+    totalVisitors++;
+    localStorage.setItem("sk_total_visitors_v1",totalVisitors);
+    sessionStorage.setItem("sk_visitor_counted","1");
+}
+
+visitorCount.textContent=totalVisitors.toLocaleString("tr-TR");
+
 function playTrack(name,file){
     if(player.src.includes(file)){
         player.paused?player.play():player.pause();
