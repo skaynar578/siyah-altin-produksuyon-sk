@@ -225,6 +225,41 @@ body{
     to{transform:translateX(0); opacity:1;}
 }
 </style>
+
+<style id="gold-track-polish">
+/* Mevcut siyah-altın tasarımı koruyan, şarkı listesi dokunuşu */
+.track-list > div {
+    color: #f0d47a !important;
+    font-weight: 700;
+    letter-spacing: .25px;
+    text-shadow: 0 0 3px rgba(212,175,55,.28);
+    border-bottom: 1px solid rgba(212,175,55,.18) !important;
+    border-radius: 6px;
+    transition: background .25s ease, color .25s ease, text-shadow .25s ease,
+                transform .25s ease, box-shadow .25s ease;
+}
+.track-list > div:hover {
+    background: linear-gradient(90deg, rgba(212,175,55,.18), rgba(212,175,55,.05)) !important;
+    color: #fff0b0 !important;
+    text-shadow: 0 0 5px rgba(255,215,0,.55), 0 0 10px rgba(212,175,55,.25);
+    box-shadow: inset 2px 0 0 #d4af37;
+    transform: translateX(3px);
+}
+.track-list .track-credit {
+    display: inline;
+    color: #d8bd72;
+    font-size: .88em;
+    font-weight: 600;
+    letter-spacing: .15px;
+    text-shadow: 0 0 3px rgba(212,175,55,.2);
+    opacity: .96;
+}
+#nowPlaying {
+    color: #f3d477 !important;
+    text-shadow: 0 0 5px rgba(212,175,55,.42);
+}
+</style>
+
 </head>
 
 <body>
@@ -261,7 +296,33 @@ Tanıtım paylaşımları dışında eserlerimizin tamamına yalnızca Siyah Alt
 </script>
 
 </body>
-</html>
+<
+<script id="gold-track-credit-format">
+document.addEventListener("DOMContentLoaded", function () {
+    const creditPattern = /(\s+(?:SÖZ(?:\s+MÜZİK)?|söz\s+müzik|söz\s+müzik\s+düzenleme|SÖZ\s+müzik(?:\s+düzenleme)?|müzik\s+düzenleme)\s*:?\s*SK\s*$)/i;
+
+    document.querySelectorAll(".track-list > div").forEach(function (row) {
+        Array.from(row.childNodes).forEach(function (node) {
+            if (node.nodeType !== Node.TEXT_NODE || !node.nodeValue.trim()) return;
+            const match = node.nodeValue.match(creditPattern);
+            if (!match || match.index === undefined) return;
+
+            const before = node.nodeValue.slice(0, match.index);
+            const credit = match[0].trim();
+            const fragment = document.createDocumentFragment();
+
+            if (before) fragment.appendChild(document.createTextNode(before));
+            const label = document.createElement("span");
+            label.className = "track-credit";
+            label.textContent = "  ·  " + credit;
+            fragment.appendChild(label);
+            node.parentNode.replaceChild(fragment, node);
+        });
+    });
+});
+</script>
+
+/html>
     
 <header>
     <div class="language-switch">
@@ -684,11 +745,7 @@ window.addEventListener("load",()=>{
 <div class="playTrack" onclick="playTrack('HAYAT ÇAĞIRIR SK', 'HAYAT.ÇAGIRIR.mp3')">
   🎵 HAYAT ÇAĞIRIR SK SÖZ müzik düzenleme: SK
 </div>
-<a href="mailto:siyahaltin.com@gmail.com?subject=Lisans%20ve%20devir%20için%20iletişim" style="color:#d4af37;">
-  Lisans ve devir için iletişim + E-posta
-</a>
-
-        
+      
 <div onclick="playTrack('Belalı Yarim','BELALI.YARiM.mp3')">
     <span>🎵</span> BELALI YARIM söz müzik: SK
 </div>
