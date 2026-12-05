@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="tr">
 <head>
@@ -2489,20 +2488,49 @@ function togglePoem(id) {
 </div>
 
 <div id="visitorCounter" style="
-background:linear-gradient(135deg,#160d20,#493018,#17100a);
-border:1px solid #d4af37;
-border-radius:10px;
-padding:14px;
-margin:15px auto;
+max-width:320px;
+width:calc(100% - 32px);
+box-sizing:border-box;
+background:linear-gradient(135deg,#171018,#302116);
+border:1px solid rgba(212,175,55,0.65);
+border-radius:8px;
+padding:8px 12px;
+margin:12px auto;
 text-align:center;
-color:#f5d77b;
-font-size:19px;
-font-weight:bold;
-letter-spacing:1px;
-box-shadow:0 0 12px rgba(212,175,55,0.3);
+color:#e8cc79;
+font-size:13px;
+font-weight:600;
+letter-spacing:.3px;
+box-shadow:0 2px 7px rgba(0,0,0,0.22);
 ">
-👁️ TOPLAM ZİYARETÇİ: <span id="visitorCount">12.550</span>
+<span style="opacity:.9">👁️ TOPLAM ZİYARETÇİ</span> · <span id="visitorCount">12.550</span>
 </div>
+
+<script>
+/* Ziyaretçi sayacı: ana sayfa betiğinden bağımsız çalışır. */
+(function () {
+    const countElement = document.getElementById("visitorCount");
+    if (!countElement) return;
+
+    const totalKey = "sk_total_visitors_v1";
+    const sessionKey = "sk_visitor_counted";
+    let total = 12550;
+
+    try {
+        const saved = Number(localStorage.getItem(totalKey));
+        if (Number.isFinite(saved) && saved >= 12550) total = saved;
+        if (!sessionStorage.getItem(sessionKey)) {
+            total += 1;
+            localStorage.setItem(totalKey, String(total));
+            sessionStorage.setItem(sessionKey, "1");
+        }
+    } catch (error) {
+        /* Tarayıcı depolamayı engellese bile sayaç görünür kalır. */
+    }
+
+    countElement.textContent = total.toLocaleString("tr-TR");
+})();
+</script>
 
 <p class="contacts" id="footerContacts"></p>
 </section>
@@ -2521,24 +2549,6 @@ const skTitle=document.querySelector(".sk-title");
 const playerDesc=document.getElementById("playerDesc");
 const footerDesc=document.getElementById("footerDesc");
 const footerContacts=document.getElementById("footerContacts");
-const visitorCounter=document.getElementById("visitorCounter");
-
-// ZİYARETÇİ SAYACI
-const visitorCount=document.getElementById("visitorCount");
-let totalVisitors=Number(localStorage.getItem("sk_total_visitors_v1"));
-
-if(!Number.isFinite(totalVisitors) || totalVisitors<12550){
-    totalVisitors=12550;
-}
-
-if(!sessionStorage.getItem("sk_visitor_counted")){
-    totalVisitors++;
-    localStorage.setItem("sk_total_visitors_v1",totalVisitors);
-    sessionStorage.setItem("sk_visitor_counted","1");
-}
-
-visitorCount.textContent=totalVisitors.toLocaleString("tr-TR");
-
 function playTrack(name,file){
     if(player.src.includes(file)){
         player.paused?player.play():player.pause();
@@ -2578,7 +2588,7 @@ function setLanguage(lang){
 
         footerDesc.textContent=`Black Gold Production, founded by Serkan Kaynar; an independent production platform producing arabesque, pop and original music. All songs on this site belong to their authors. Unauthorized commercial use, copying or distribution is prohibited. All rights reserved!`;
 
-        footerContacts.innerHTML="📧 <a href="https://mail.google.com/mail/?view=cm&fs=1&to=siyahaltin.com%40gmail.com" target="_blank" rel="noopener noreferrer">siyahaltin.com@gmail.com</a> | 📧 <a href="https://mail.google.com/mail/?view=cm&fs=1&to=skaynar578%40gmail.com" target="_blank" rel="noopener noreferrer">skaynar578@gmail.com</a> | 📸 @blackgoldproductionsk <span class='year'>2026</span>";
+        footerContacts.innerHTML = `📧 <a href="https://mail.google.com/mail/?view=cm&fs=1&to=siyahaltin.com%40gmail.com" target="_blank" rel="noopener noreferrer">siyahaltin.com@gmail.com</a> | 📧 <a href="https://mail.google.com/mail/?view=cm&fs=1&to=skaynar578%40gmail.com" target="_blank" rel="noopener noreferrer">skaynar578@gmail.com</a> | 📸 @blackgoldproductionsk <span class="year">2026</span>`;
 
     }else{
         headerMainTitle.innerHTML="<span style='text-transform:capitalize;'>Siyah Altın </span><span style='text-transform:uppercase;'>P</span>rodüksiyon";
@@ -2595,7 +2605,7 @@ function setLanguage(lang){
 
         footerContacts.innerHTML =
         "<a href='https://mail.google.com/mail/?view=cm&fs=1&to=siyahaltin.com%40gmail.com&su=Lisans%20ve%20devir%20i%C3%A7in%20ileti%C5%9Fim' style='margin-left:6px;'>Lisans ve devir için iletişim + E-posta</a> | " +
-        "📧 <a href="https://mail.google.com/mail/?view=cm&fs=1&to=siyahaltin.com%40gmail.com" target="_blank" rel="noopener noreferrer">siyahaltin.com@gmail.com</a> | 📸 @siyahaltinproduksiyonsk <span class='year'>2026</span>";
+        `📧 <a href="https://mail.google.com/mail/?view=cm&fs=1&to=siyahaltin.com%40gmail.com" target="_blank" rel="noopener noreferrer">siyahaltin.com@gmail.com</a> | 📸 @siyahaltinproduksiyonsk <span class="year">2026</span>`;
     }
 }
 </script>
