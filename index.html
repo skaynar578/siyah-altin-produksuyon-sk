@@ -377,11 +377,29 @@ YASAL UYARI ! YAYINLANAN TÜM ESERLER TESCİLLENMİŞTİR !<br><br><br<br> İZİ
 }
 </style>
 
+
 <style>
 body{
     background:#0b0b0b;
     color:white;
     font-family:Arial;
+}
+
+/* PLAYER GÖRSELİ */
+.sk-player-art {
+    width: 100%;
+    max-width: 650px;
+    margin: 0 auto 14px;
+    border: 2px solid #d4af37;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 0 22px rgba(212,175,55,.4);
+}
+
+.sk-player-art img {
+    display: block;
+    width: 100%;
+    height: auto;
 }
 
 /* PLAYER */
@@ -393,10 +411,10 @@ body{
 }
 
 /* NOW PLAYING */
-.now-playing{
+#nowPlaying{
+    color:#d4af37;
     text-align:center;
     font-weight:bold;
-    color:gold;
     margin:10px 0;
     text-shadow:0 0 10px gold;
 }
@@ -438,32 +456,6 @@ body{
 .track:hover{
     background:gold;
     color:black;
-}
-</style>
-
-
-<style>
-.sk-player-art {
-    width: 100%;
-    max-width: 650px;
-    margin: 0 auto 14px;
-    border: 2px solid #d4af37;
-    border-radius: 15px;
-    overflow: hidden;
-    box-shadow: 0 0 22px rgba(212,175,55,.4);
-}
-
-.sk-player-art img {
-    display: block;
-    width: 100%;
-    height: auto;
-}
-
-#nowPlaying {
-    color: #d4af37;
-    text-align: center;
-    font-weight: bold;
-    margin: 10px 0;
 }
 </style>
 
@@ -538,6 +530,7 @@ window.addEventListener("load", function () {
         "🎵 ŞU AN ÇALAN: " + playlist[current].name;
 });
 </script>
+
 
 
 <div class="category">
