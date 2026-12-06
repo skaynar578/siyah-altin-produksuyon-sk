@@ -442,45 +442,100 @@ body{
 </style>
 
 
-<div class="player-glow">
-   <video id="audioPlayer" controls autoplay playsinline controlslist="nodownload" style="width:100%;"></video>
+<style>
+.sk-player-art {
+    width: 100%;
+    max-width: 650px;
+    margin: 0 auto 14px;
+    border: 2px solid #d4af37;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 0 22px rgba(212,175,55,.4);
+}
+
+.sk-player-art img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+#nowPlaying {
+    color: #d4af37;
+    text-align: center;
+    font-weight: bold;
+    margin: 10px 0;
+}
+</style>
+
+<!-- SIYAH ALTIN YAPIMCI SK GÖRSELİ -->
+<div class="sk-player-art">
+    <img src="siyah-altin-player.png"
+         alt="Siyah Altın Yapımcı SK">
 </div>
 
-<div id="nowPlaying" style="color:#d4af37;text-align:center;font-weight:bold;margin:10px 0;">
-    🎵 : -
+<!-- MÜZİK PLAYER -->
+<div class="player-glow">
+    <video id="audioPlayer"
+           controls
+           playsinline
+           controlslist="nodownload"
+           preload="metadata"
+           style="width:100%;">
+    </video>
+</div>
+
+<div id="nowPlaying">
+    🎵 ŞU AN ÇALAN: -
 </div>
 
 <script>
 const playlist = [
-    {name:"BELALI YARIM", file:"
+    { name: "BELALI YARIM", file: "muzikler/belali-yarim.mp3" }
+
+    // Diğer şarkıları bu biçimde ekle:
+    // { name: "ŞARKI ADI", file: "muzikler/sarki-adi.mp3" },
 ];
 
 let current = 0;
+
 const player = document.getElementById("audioPlayer");
 const now = document.getElementById("nowPlaying");
 
-function playTrack(name, file){
+function playTrack(name, file) {
     player.src = file;
-    player.play();
-    now.innerHTML = "🎵 : " + name;
+    now.textContent = "🎵 ŞU AN ÇALAN: " + name;
+
+    const index = playlist.findIndex(
+        track => track.name === name && track.file === file
+    );
+
+    if (index !== -1) current = index;
+
+    player.play().catch(() => {});
 }
 
-player.addEventListener("ended",()=>{
-    current++;
-    if(current >= playlist.length) current = 0;
+player.addEventListener("ended", function () {
+    if (playlist.length === 0) return;
 
-    player.src = playlist[current].file;
-    player.play();
-    now.innerHTML = "🎵 : " + playlist[current].name;
+    current = (current + 1) % playlist.length;
+
+    const track = playlist[current];
+
+    player.src = track.file;
+    now.textContent = "🎵 ŞU AN ÇALAN: " + track.name;
+
+    player.play().catch(() => {});
 });
 
-window.addEventListener("load",()=>{
-    if(playlist.length > 0){
-        player.src = playlist[0].file;
-        player.volume = 1.0;
-        now.innerHTML = "🎵 ŞU AN ÇALAN: " + playlist[0].name;
-        player.play().catch(()=>{});
-    }
+window.addEventListener("load", function () {
+    if (playlist.length === 0) return;
+
+    current = 0;
+    player.src = playlist[current].file;
+    player.volume = 1;
+
+    now.textContent =
+        "🎵 ŞU AN ÇALAN: " + playlist[current].name;
 });
 </script>
 
