@@ -184,6 +184,43 @@ footer .contacts span.year{
     100%{box-shadow:0 0 50px rgba(212,175,55,1);}
 }
 .icon-shake{ display:inline-block; animation:shakeIcon 0.6s ease; }
+
+/* SİTE İÇİ ŞARKI ARAMA */
+.site-search{
+    max-width:420px;
+    width:calc(100% - 32px);
+    margin:18px auto 22px;
+    position:relative;
+}
+.site-search input{
+    width:100%;
+    box-sizing:border-box;
+    padding:13px 44px 13px 14px;
+    border:1px solid #d4af37;
+    border-radius:10px;
+    outline:none;
+    background:#171717;
+    color:#ffd700;
+    font-size:16px;
+    box-shadow:0 0 12px rgba(212,175,55,.18);
+}
+.site-search input::placeholder{color:#b9a66b;}
+.site-search input:focus{box-shadow:0 0 18px rgba(212,175,55,.4);}
+.site-search .search-icon{
+    position:absolute;
+    right:14px;
+    top:10px;
+    font-size:21px;
+    pointer-events:none;
+}
+#searchResult{
+    min-height:18px;
+    margin-top:7px;
+    color:#d4af37;
+    font-size:13px;
+    font-weight:bold;
+}
+
 </style>
 </head>
 
@@ -311,6 +348,18 @@ YENİ NESİL ÇALIŞMALAR<br>
 YASAL UYARI ! YAYINLANAN TÜM ESERLER TESCİLLENMİŞTİR !<br><br><br<br> İZİNSİZ TİCARİ KULLANIM YASAKTIR, LİSANS VE DEVİR İÇİN İLETİŞİME GEÇİLMESİ ZORUNLUDUR.<br> <br> İzinsiz kullanım ve eser sahipliği iddialarına karşı yasal haklarımız saklıdır.
 <br> Telif: © Serkan Kaynar  </div>
 </header>
+
+<div class="site-search">
+    <input
+        type="search"
+        id="siteSongSearch"
+        placeholder="Şarkı ara... (ör. LAF LAF)"
+        aria-label="Sitedeki şarkıları ara"
+        autocomplete="off">
+    <span class="search-icon">🔎</span>
+    <div id="searchResult" aria-live="polite"></div>
+</div>
+
 <section>
     <div class="player-box-container">
       <div class="player-description" id="playerDesc">
@@ -2503,6 +2552,62 @@ function setLanguage(lang){
         `📧 <a href="https://mail.google.com/mail/?view=cm&fs=1&to=siyahaltin.com%40gmail.com" target="_blank" rel="noopener noreferrer">siyahaltin.com@gmail.com</a> | 📸 @siyahaltinproduksiyonsk <span class="year">2026</span>`;
     }
 }
+
+/* SİTE İÇİ ŞARKI ARAMA */
+(function () {
+    const searchInput = document.getElementById("siteSongSearch");
+    const resultText = document.getElementById("searchResult");
+    if (!searchInput || !resultText) return;
+
+    const trackRows = Array.from(document.querySelectorAll('.track-list div[onclick*="playTrack"]'));
+
+    searchInput.addEventListener("input", function () {
+        const query = this.value.trim().toLocaleLowerCase("tr-TR");
+        let matchCount = 0;
+        const listsWithMatches = new Set();
+
+        trackRows.forEach(function (track) {
+            const matches = !query || track.textContent.toLocaleLowerCase("tr-TR").includes(query);
+            track.style.display = matches ? "" : "none";
+
+            /* Şarkının hemen altındaki lisans/e-posta bağlantısını da birlikte göster/gizle. */
+            const next = track.nextElementSibling;
+            if (next && next.tagName === "A" && next.textContent.toLocaleLowerCase("tr-TR").includes("lisans")) {
+                next.style.display = matches ? "" : "none";
+            }
+
+            if (query && matches) {
+                matchCount++;
+                listsWithMatches.add(track.closest(".track-list"));
+            }
+        });
+
+        if (query) {
+            document.querySelectorAll(".track-list").forEach(function (list) {
+                if (listsWithMatches.has(list)) {
+                    list.style.display = "block";
+                }
+            });
+            resultText.textContent = matchCount
+                ? matchCount + " şarkı bulundu."
+                : "Aradığınız şarkı bulunamadı.";
+        } else {
+            resultText.textContent = "";
+            /* Arama temizlenince şarkı listelerini başlangıçtaki kapalı durumuna döndür. */
+            document.querySelectorAll(".track-list").forEach(function (list) {
+                list.style.display = "none";
+            });
+            trackRows.forEach(function (track) {
+                track.style.display = "";
+                const next = track.nextElementSibling;
+                if (next && next.tagName === "A" && next.textContent.toLocaleLowerCase("tr-TR").includes("lisans")) {
+                    next.style.display = "";
+                }
+            });
+        }
+    });
+})();
+
 </script>
 </body>
 </html>
