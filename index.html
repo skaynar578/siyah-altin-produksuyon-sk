@@ -184,64 +184,54 @@ footer .contacts span.year{
     100%{box-shadow:0 0 50px rgba(212,175,55,1);}
 }
 .icon-shake{ display:inline-block; animation:shakeIcon 0.6s ease; }
+</style>
+</head>
 
-/* SİTE İÇİ ŞARKI ARAMA */
-(function () {
-    const searchInput = document.getElementById("siteSongSearch");
-    const resultText = document.getElementById("searchResult");
-    if (!searchInput || !resultText) return;
+<body>
 
-    const trackRows = Array.from(document.querySelectorAll('.track-list [onclick*="playTrack"]'));
+<style>
+body{
+    margin:0;
+    font-family:Arial;
+    background:#0f0f0f;
+    color:white;
 
-    function normalizeSongText(value) {
-        return String(value || "")
-            .toLocaleLowerCase("tr-TR")
-            .replace(/ı/g, "i")
-            .normalize("NFD")
-            .replace(/[\u0300-\u036f]/g, "")
-            .replace(/[^a-z0-9]/g, "");
-    }
+}
 
-    function getSearchableText(track) {
-        const onclickText = track.getAttribute("onclick") || "";
-        return normalizeSongText(track.textContent + " " + onclickText);
-    }
+@keyframes slide{
+    from{transform:translateX(100px); opacity:0;}
+    to{transform:translateX(0); opacity:1;}
+}
+</style>
 
-    searchInput.addEventListener("input", function () {
-        const rawQuery = this.value.trim();
-        const query = normalizeSongText(rawQuery);
-        let matchCount = 0;
-        const listsWithMatches = new Set();
+<p style="text-align:center;"> YENİ ŞARKILAR İÇİN TAKİP EDİN <a href="https://www.tiktok.com/@serkan_kaynar" target="_blank" rel="noopener noreferrer" style="color:#d4af37;text-decoration:none;font-weight:bold;">
+  🎵 TikTok: @serkan_kaynar
+</a>
+    İLETİŞİM 
+    <a href="https://mail.google.com/mail/?view=cm&fs=1&to=siyahaltin.com%40gmail.com&su=Lisans%20ve%20devir%20i%C3%A7in%20ileti%C5%9Fim" target="_blank" rel="noopener noreferrer" style="color:#d4af37;font-weight:bold;text-decoration:underline;">siyahaltin.com@gmail.com</a></p><br><div style="
+background:linear-gradient(135deg,#160d20,#493018,#17100a);
+border:1px solid #d4af37;
+border-radius:10px;
+padding:16px 12px;
+margin:15px 0;
+text-align:center;
+box-shadow:0 0 12px rgba(212,175,55,0.25);
+color:#f5d77b;
+font-size:17px;
+font-weight:bold;
+letter-spacing:0.8px;
+line-height:1.9;
+">
+✨ SADECE SİYAH ALTIN'DA ✨<br>
+<span style="color:#fff2cf;font-size:16px;font-weight:600;">
+Tanıtım paylaşımları dışında eserlerimin tamamına yalnızca Siyah Altın Prodüksiyon üzerinden ulaşabilirsiniz.
+</span>
+</div>
 
-        trackRows.forEach(function (track) {
-            const matches = !query || getSearchableText(track).includes(query);
-            track.style.display = matches ? "flex" : "none";
+ 
+<script>
 
-            if (query && matches) {
-                matchCount++;
-                const list = track.closest(".track-list");
-                if (list) listsWithMatches.add(list);
-            }
-        });
 
-        if (query) {
-            document.querySelectorAll(".track-list").forEach(function (list) {
-                list.style.display = listsWithMatches.has(list) ? "block" : "none";
-            });
-            resultText.textContent = matchCount
-                ? matchCount + " şarkı bulundu."
-                : "Aradığınız şarkı bulunamadı.";
-        } else {
-            resultText.textContent = "";
-            trackRows.forEach(function (track) {
-                track.style.display = "";
-            });
-            document.querySelectorAll(".track-list").forEach(function (list) {
-                list.style.display = "none";
-            });
-        }
-    });
-})();
 </script>
 
 <header>
@@ -321,18 +311,6 @@ YENİ NESİL ÇALIŞMALAR<br>
 YASAL UYARI ! YAYINLANAN TÜM ESERLER TESCİLLENMİŞTİR !<br><br><br<br> İZİNSİZ TİCARİ KULLANIM YASAKTIR, LİSANS VE DEVİR İÇİN İLETİŞİME GEÇİLMESİ ZORUNLUDUR.<br> <br> İzinsiz kullanım ve eser sahipliği iddialarına karşı yasal haklarımız saklıdır.
 <br> Telif: © Serkan Kaynar  </div>
 </header>
-
-<div class="site-search">
-    <input
-        type="search"
-        id="siteSongSearch"
-        placeholder="Şarkı ara... (ör. LAF LAF)"
-        aria-label="Sitedeki şarkıları ara"
-        autocomplete="off">
-    <span class="search-icon">🔎</span>
-    <div id="searchResult" aria-live="polite"></div>
-</div>
-
 <section>
     <div class="player-box-container">
       <div class="player-description" id="playerDesc">
@@ -454,6 +432,19 @@ body{
     color:black;
 }
 </style>
+
+
+<div id="siteSearchBox" style="margin:0 auto 14px auto;max-width:450px;padding:0 4px;box-sizing:border-box;">
+    <input
+        id="siteSongSearch"
+        type="search"
+        placeholder="🔎 Şarkı ara..."
+        aria-label="Sitede şarkı ara"
+        autocomplete="off"
+        style="width:100%;box-sizing:border-box;padding:12px 14px;border:1px solid #d4af37;border-radius:10px;background:#111;color:#ffd700;font-size:16px;outline:none;"
+    >
+    <div id="siteSearchResult" aria-live="polite" style="min-height:18px;margin-top:5px;color:#d4af37;font-size:12px;"></div>
+</div>
 
 <!-- MÜZİK PLAYER -->
 <div class="player-glow" id="playerBox">
@@ -2479,6 +2470,77 @@ function playTrack(name,file){
 player.addEventListener('play',()=>playerBox.classList.add("playing"));
 player.addEventListener('pause',()=>playerBox.classList.remove("playing"));
 
+
+// SİTE İÇİ ŞARKI ARAMA
+(function () {
+    const searchInput = document.getElementById("siteSongSearch");
+    const resultText = document.getElementById("siteSearchResult");
+    if (!searchInput || !resultText) return;
+
+    const trackLists = Array.from(document.querySelectorAll(".track-list"));
+    const trackRows = trackLists.flatMap(list =>
+        Array.from(list.querySelectorAll('div[onclick*="playTrack"]'))
+    );
+
+    function normalizeText(value) {
+        return (value || "")
+            .toLocaleLowerCase("tr-TR")
+            .normalize("NFD")
+            .replace(/[\u0300-\u036f]/g, "")
+            .replace(/ı/g, "i")
+            .trim();
+    }
+
+    searchInput.addEventListener("input", function () {
+        const query = normalizeText(searchInput.value);
+
+        if (!query) {
+            trackRows.forEach(row => {
+                row.style.display = "";
+                const next = row.nextElementSibling;
+                if (next && next.tagName === "A") next.style.display = "";
+            });
+            trackLists.forEach(list => {
+                list.style.display = "none";
+                const category = list.closest(".category");
+                if (category) category.style.display = "";
+            });
+            resultText.textContent = "";
+            return;
+        }
+
+        let matchCount = 0;
+
+        trackLists.forEach(list => {
+            let listMatchCount = 0;
+            const rows = Array.from(list.querySelectorAll('div[onclick*="playTrack"]'));
+
+            rows.forEach(row => {
+                const matches = normalizeText(row.textContent + " " + row.getAttribute("onclick")).includes(query);
+                row.style.display = matches ? "" : "none";
+
+                const next = row.nextElementSibling;
+                if (next && next.tagName === "A") {
+                    next.style.display = matches ? "" : "none";
+                }
+
+                if (matches) {
+                    listMatchCount++;
+                    matchCount++;
+                }
+            });
+
+            list.style.display = listMatchCount ? "block" : "none";
+            const category = list.closest(".category");
+            if (category) category.style.display = listMatchCount ? "" : "none";
+        });
+
+        resultText.textContent = matchCount
+            ? matchCount + " şarkı bulundu"
+            : "Aradığınız şarkı bulunamadı";
+    });
+})();
+
 function toggleList(id){
     const el = document.getElementById(id);
     if (!el) return;
@@ -2525,62 +2587,6 @@ function setLanguage(lang){
         `📧 <a href="https://mail.google.com/mail/?view=cm&fs=1&to=siyahaltin.com%40gmail.com" target="_blank" rel="noopener noreferrer">siyahaltin.com@gmail.com</a> | 📸 @siyahaltinproduksiyonsk <span class="year">2026</span>`;
     }
 }
-
-/* SİTE İÇİ ŞARKI ARAMA */
-(function () {
-    const searchInput = document.getElementById("siteSongSearch");
-    const resultText = document.getElementById("searchResult");
-    if (!searchInput || !resultText) return;
-
-    const trackRows = Array.from(document.querySelectorAll('.track-list div[onclick*="playTrack"]'));
-
-    searchInput.addEventListener("input", function () {
-        const query = this.value.trim().toLocaleLowerCase("tr-TR");
-        let matchCount = 0;
-        const listsWithMatches = new Set();
-
-        trackRows.forEach(function (track) {
-            const matches = !query || track.textContent.toLocaleLowerCase("tr-TR").includes(query);
-            track.style.display = matches ? "" : "none";
-
-            /* Şarkının hemen altındaki lisans/e-posta bağlantısını da birlikte göster/gizle. */
-            const next = track.nextElementSibling;
-            if (next && next.tagName === "A" && next.textContent.toLocaleLowerCase("tr-TR").includes("lisans")) {
-                next.style.display = matches ? "" : "none";
-            }
-
-            if (query && matches) {
-                matchCount++;
-                listsWithMatches.add(track.closest(".track-list"));
-            }
-        });
-
-        if (query) {
-            document.querySelectorAll(".track-list").forEach(function (list) {
-                if (listsWithMatches.has(list)) {
-                    list.style.display = "block";
-                }
-            });
-            resultText.textContent = matchCount
-                ? matchCount + " şarkı bulundu."
-                : "Aradığınız şarkı bulunamadı.";
-        } else {
-            resultText.textContent = "";
-            /* Arama temizlenince şarkı listelerini başlangıçtaki kapalı durumuna döndür. */
-            document.querySelectorAll(".track-list").forEach(function (list) {
-                list.style.display = "none";
-            });
-            trackRows.forEach(function (track) {
-                track.style.display = "";
-                const next = track.nextElementSibling;
-                if (next && next.tagName === "A" && next.textContent.toLocaleLowerCase("tr-TR").includes("lisans")) {
-                    next.style.display = "";
-                }
-            });
-        }
-    });
-})();
-
 </script>
 </body>
 </html>
