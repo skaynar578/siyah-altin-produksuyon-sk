@@ -186,89 +186,62 @@ footer .contacts span.year{
 .icon-shake{ display:inline-block; animation:shakeIcon 0.6s ease; }
 
 /* SİTE İÇİ ŞARKI ARAMA */
-.site-search{
-    max-width:420px;
-    width:calc(100% - 32px);
-    margin:18px auto 22px;
-    position:relative;
-}
-.site-search input{
-    width:100%;
-    box-sizing:border-box;
-    padding:13px 44px 13px 14px;
-    border:1px solid #d4af37;
-    border-radius:10px;
-    outline:none;
-    background:#171717;
-    color:#ffd700;
-    font-size:16px;
-    box-shadow:0 0 12px rgba(212,175,55,.18);
-}
-.site-search input::placeholder{color:#b9a66b;}
-.site-search input:focus{box-shadow:0 0 18px rgba(212,175,55,.4);}
-.site-search .search-icon{
-    position:absolute;
-    right:14px;
-    top:10px;
-    font-size:21px;
-    pointer-events:none;
-}
-#searchResult{
-    min-height:18px;
-    margin-top:7px;
-    color:#d4af37;
-    font-size:13px;
-    font-weight:bold;
-}
+(function () {
+    const searchInput = document.getElementById("siteSongSearch");
+    const resultText = document.getElementById("searchResult");
+    if (!searchInput || !resultText) return;
 
-</style>
-</head>
+    const trackRows = Array.from(document.querySelectorAll('.track-list [onclick*="playTrack"]'));
 
-<body>
+    function normalizeSongText(value) {
+        return String(value || "")
+            .toLocaleLowerCase("tr-TR")
+            .replace(/ı/g, "i")
+            .normalize("NFD")
+            .replace(/[\u0300-\u036f]/g, "")
+            .replace(/[^a-z0-9]/g, "");
+    }
 
-<style>
-body{
-    margin:0;
-    font-family:Arial;
-    background:#0f0f0f;
-    color:white;
+    function getSearchableText(track) {
+        const onclickText = track.getAttribute("onclick") || "";
+        return normalizeSongText(track.textContent + " " + onclickText);
+    }
 
-}
+    searchInput.addEventListener("input", function () {
+        const rawQuery = this.value.trim();
+        const query = normalizeSongText(rawQuery);
+        let matchCount = 0;
+        const listsWithMatches = new Set();
 
-@keyframes slide{
-    from{transform:translateX(100px); opacity:0;}
-    to{transform:translateX(0); opacity:1;}
-}
-</style>
+        trackRows.forEach(function (track) {
+            const matches = !query || getSearchableText(track).includes(query);
+            track.style.display = matches ? "flex" : "none";
 
-<p style="text-align:center;"> YENİ ŞARKILAR İÇİN TAKİP EDİN <a href="https://www.tiktok.com/@serkan_kaynar" target="_blank" rel="noopener noreferrer" style="color:#d4af37;text-decoration:none;font-weight:bold;">
-  🎵 TikTok: @serkan_kaynar
-</a>
-    İLETİŞİM 
-    <a href="https://mail.google.com/mail/?view=cm&fs=1&to=siyahaltin.com%40gmail.com&su=Lisans%20ve%20devir%20i%C3%A7in%20ileti%C5%9Fim" target="_blank" rel="noopener noreferrer" style="color:#d4af37;font-weight:bold;text-decoration:underline;">siyahaltin.com@gmail.com</a></p><br><div style="
-background:linear-gradient(135deg,#160d20,#493018,#17100a);
-border:1px solid #d4af37;
-border-radius:10px;
-padding:16px 12px;
-margin:15px 0;
-text-align:center;
-box-shadow:0 0 12px rgba(212,175,55,0.25);
-color:#f5d77b;
-font-size:17px;
-font-weight:bold;
-letter-spacing:0.8px;
-line-height:1.9;
-">
-✨ SADECE SİYAH ALTIN'DA ✨<br>
-<span style="color:#fff2cf;font-size:16px;font-weight:600;">
-Tanıtım paylaşımları dışında eserlerimin tamamına yalnızca Siyah Altın Prodüksiyon üzerinden ulaşabilirsiniz.
-</span>
-</div>
+            if (query && matches) {
+                matchCount++;
+                const list = track.closest(".track-list");
+                if (list) listsWithMatches.add(list);
+            }
+        });
 
- 
-<script>
-
-
+        if (query) {
+            document.querySelectorAll(".track-list").forEach(function (list) {
+                list.style.display = listsWithMatches.has(list) ? "block" : "none";
+            });
+            resultText.textContent = matchCount
+                ? matchCount + " şarkı bulundu."
+                : "Aradığınız şarkı bulunamadı.";
+        } else {
+            resultText.textContent = "";
+            trackRows.forEach(function (track) {
+                track.style.display = "";
+            });
+            document.querySelectorAll(".track-list").forEach(function (list) {
+                list.style.display = "none";
+            });
+        }
+    });
+})();
 </script>
 
 <header>
