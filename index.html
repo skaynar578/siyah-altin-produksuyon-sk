@@ -377,96 +377,84 @@ YASAL UYARI ! YAYINLANAN TÜM ESERLER TESCİLLENMİŞTİR !<br><br><br<br> İZİ
 
 
 <style>
-/* RİTME DUYARLI ALTIN ALEVLER */
 #skFireVisualizer {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 5px;
-    height: 65px;
-    margin: 12px auto;
-    overflow: hidden;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:5px;
+    height:65px;
+    margin:12px auto;
+    overflow:hidden;
 }
-
 #skFireVisualizer span {
-    display: block;
-    width: 7px;
-    height: 5px;
-    border-radius: 8px;
-    background: linear-gradient(to top, #8a6500, #ffd700, #fff2a0);
-    box-shadow: 0 0 10px #d4af37;
-    transform-origin: center;
-    transition: height 0.06s linear;
+    display:block;
+    width:7px;
+    height:5px;
+    border-radius:8px;
+    background:linear-gradient(to top,#8a6500,#ffd700,#fff2a0);
+    box-shadow:0 0 10px #d4af37;
+    transition:height .08s linear;
 }
 </style>
 
 <script>
-(function () {
-    const player = document.getElementById("audioPlayer");
-    const visualizer = document.getElementById("skFireVisualizer");
+(function(){
+    const player=document.getElementById("audioPlayer");
+    const visualizer=document.getElementById("skFireVisualizer");
+    if(!player || !visualizer) return;
 
-    if (!player || !visualizer || !window.AudioContext && !window.webkitAudioContext) return;
+    const bars=visualizer.querySelectorAll("span");
+    const AudioCtx=window.AudioContext || window.webkitAudioContext;
+    if(!AudioCtx) return;
 
-    let audioContext;
-    let analyser;
-    let source;
-    let bars = Array.from(visualizer.querySelectorAll("span"));
-    let animationFrame;
+    let ctx=null, analyser=null, source=null, frame=null;
 
-    function setupAudio() {
-        if (!audioContext) {
-            audioContext = new (window.AudioContext || window.webkitAudioContext)();
-            analyser = audioContext.createAnalyser();
-            analyser.fftSize = 256;
-            analyser.smoothingTimeConstant = 0.72;
+    function start(){
+        if(!ctx){
+            ctx=new AudioCtx();
+            analyser=ctx.createAnalyser();
+            analyser.fftSize=256;
+            analyser.smoothingTimeConstant=.75;
 
-            try {
-                source = audioContext.createMediaElementSource(player);
+            try{
+                source=ctx.createMediaElementSource(player);
                 source.connect(analyser);
-                analyser.connect(audioContext.destination);
-            } catch (error) {
-                console.error("Ses analiz bağlantısı:", error);
-                return false;
+                analyser.connect(ctx.destination);
+            }catch(e){
+                console.error("Ses analiz bağlantısı kurulamadı:",e);
+                return;
             }
         }
 
-        if (audioContext.state === "suspended") {
-            audioContext.resume();
-        }
+        if(ctx.state==="suspended") ctx.resume();
 
-        return true;
+        cancelAnimationFrame(frame);
+        draw();
     }
 
-    function animate() {
-        if (!analyser) return;
-
-        const data = new Uint8Array(analyser.frequencyBinCount);
+    function draw(){
+        const data=new Uint8Array(analyser.frequencyBinCount);
         analyser.getByteFrequencyData(data);
 
-        const step = Math.max(1, Math.floor(data.length / bars.length));
-
-        bars.forEach((bar, index) => {
-            const value = data[index * step] || 0;
-            const height = 5 + (value / 255) * 55;
-            bar.style.height = height + "px";
+        bars.forEach((bar,i)=>{
+            const index=Math.floor(i*data.length/bars.length);
+            const height=5+(data[index]/255)*55;
+            bar.style.height=height+"px";
         });
 
-        animationFrame = requestAnimationFrame(animate);
+        frame=requestAnimationFrame(draw);
     }
 
-    player.addEventListener("play", function () {
-        if (!setupAudio()) return;
-        cancelAnimationFrame(animationFrame);
-        animate();
+    player.addEventListener("play",start);
+
+    player.addEventListener("pause",()=>{
+        cancelAnimationFrame(frame);
+        bars.forEach(bar=>bar.style.height="5px");
     });
 
-    player.addEventListener("pause", function () {
-        cancelAnimationFrame(animationFrame);
-        bars.forEach(bar => bar.style.height = "5px");
-    });
-
-    player.addEventListener("ended", function () {
-        cancelAnimationFrame(animationFrame);
+    player.addEventListener("ended",()=>{
+        cancelAnimationFrame(frame);
+        bars.forEach(bar=>bar.style.height="5px");
     });
 })();
 </script>
