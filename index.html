@@ -375,133 +375,102 @@ YASAL UYARI ! YAYINLANAN TÜM ESERLER TESCİLLENMİŞTİR !<br><br><br<br> İZİ
 </style>
 
 
+
 <style>
-body{
-    background:#0b0b0b;
-    color:white;
-    font-family:Arial;
-}
-
-/* PLAYER GÖRSELİ */
-.sk-player-art {
-    width: 100%;
-    max-width: 650px;
-    margin: 0 auto 14px;
-    border: 2px solid #d4af37;
-    border-radius: 15px;
+/* RİTME DUYARLI ALTIN ALEVLER */
+#skFireVisualizer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    height: 65px;
+    margin: 12px auto;
     overflow: hidden;
-    box-shadow: 0 0 22px rgba(212,175,55,.4);
 }
 
-.sk-player-art img {
+#skFireVisualizer span {
     display: block;
-    width: 100%;
-    height: auto;
-}
-
-/* PLAYER */
-.player-glow{
-    border-radius:14px;
-    overflow:hidden;
-    box-shadow:0 0 15px gold,0 0 40px #ffcc00;
-    margin-bottom:15px;
-}
-
-/* NOW PLAYING */
-#nowPlaying{
-    color:#d4af37;
-    text-align:center;
-    font-weight:bold;
-    margin:10px 0;
-    text-shadow:0 0 10px gold;
-}
-
-/* EQUALIZER */
-.eq{
-    display:flex;
-    justify-content:center;
-    gap:4px;
-    margin:10px 0;
-}
-
-.eq div{
-    width:5px;
-    height:10px;
-    background:gold;
-    animation:beat 0.8s infinite;
-}
-
-.eq div:nth-child(2){animation-delay:.2s;}
-.eq div:nth-child(3){animation-delay:.4s;}
-.eq div:nth-child(4){animation-delay:.6s;}
-
-@keyframes beat{
-    0%,100%{height:8px;}
-    50%{height:25px;}
-}
-
-/* LIST */
-.track{
-    padding:10px;
-    margin:5px 0;
-    background:#1a1a1a;
-    border-radius:8px;
-    cursor:pointer;
-    transition:0.3s;
-}
-
-.track:hover{
-    background:gold;
-    color:black;
+    width: 7px;
+    height: 5px;
+    border-radius: 8px;
+    background: linear-gradient(to top, #8a6500, #ffd700, #fff2a0);
+    box-shadow: 0 0 10px #d4af37;
+    transform-origin: center;
+    transition: height 0.06s linear;
 }
 </style>
 
+<script>
+(function () {
+    const player = document.getElementById("audioPlayer");
+    const visualizer = document.getElementById("skFireVisualizer");
 
-<div id="siteSearchBox" style="margin:0 auto 14px auto;max-width:450px;padding:0 4px;box-sizing:border-box;">
-    <input
-        id="siteSongSearch"
-        type="search"
-        placeholder="🔎 Şarkı ara..."
-        aria-label="Sitede şarkı ara"
-        autocomplete="off"
-        style="width:100%;box-sizing:border-box;padding:12px 14px;border:1px solid #d4af37;border-radius:10px;background:#111;color:#ffd700;font-size:16px;outline:none;"
-    >
-    <div id="siteSearchResult" aria-live="polite" style="min-height:18px;margin-top:5px;color:#d4af37;font-size:12px;"></div>
-</div>
+    if (!player || !visualizer || !window.AudioContext && !window.webkitAudioContext) return;
 
-<!-- MÜZİK PLAYER -->
-<div class="player-glow" id="playerBox">
-    <video id="audioPlayer"
-           controls
-           playsinline
-           controlslist="nodownload"
-           preload="metadata"
-           style="width:100%;">
-    </video>
-</div>
+    let audioContext;
+    let analyser;
+    let source;
+    let bars = Array.from(visualizer.querySelectorAll("span"));
+    let animationFrame;
 
-<div id="playerCategory" class="sk-player-category">KATEGORİ: -</div>
-<div id="skFireVisualizer" class="sk-fire-visualizer" aria-label="Altın alevli ses görselleştirici">
-    <span></span><span></span><span></span><span></span><span></span><span></span>
-    <span></span><span></span><span></span><span></span><span></span><span></span>
-    <span></span><span></span><span></span><span></span><span></span>
-</div>
-<div id="nowPlaying">
-    🎵 ŞU AN ÇALAN: -
-</div>
-<div class="sk-player-tools">
-    <div class="sk-progress-row">
-        <span id="skCurrentTime">0:00</span>
-        <input id="skProgress" type="range" min="0" max="1000" value="0" aria-label="Şarkı ilerlemesi">
-        <span id="skDuration">0:00</span>
-    </div>
-    <div class="sk-player-buttons">
-        <button type="button" onclick="previousTrack()">⏮ Önceki</button>
-        <button type="button" onclick="nextTrack()">Sonraki ⏭</button>
-        <button type="button" id="skShuffle">🔀 Karışık: Kapalı</button>
-        <button type="button" id="skRepeat">🔁 Tekrar: Kapalı</button>
-    </div>
-</div>
+    function setupAudio() {
+        if (!audioContext) {
+            audioContext = new (window.AudioContext || window.webkitAudioContext)();
+            analyser = audioContext.createAnalyser();
+            analyser.fftSize = 256;
+            analyser.smoothingTimeConstant = 0.72;
+
+            try {
+                source = audioContext.createMediaElementSource(player);
+                source.connect(analyser);
+                analyser.connect(audioContext.destination);
+            } catch (error) {
+                console.error("Ses analiz bağlantısı:", error);
+                return false;
+            }
+        }
+
+        if (audioContext.state === "suspended") {
+            audioContext.resume();
+        }
+
+        return true;
+    }
+
+    function animate() {
+        if (!analyser) return;
+
+        const data = new Uint8Array(analyser.frequencyBinCount);
+        analyser.getByteFrequencyData(data);
+
+        const step = Math.max(1, Math.floor(data.length / bars.length));
+
+        bars.forEach((bar, index) => {
+            const value = data[index * step] || 0;
+            const height = 5 + (value / 255) * 55;
+            bar.style.height = height + "px";
+        });
+
+        animationFrame = requestAnimationFrame(animate);
+    }
+
+    player.addEventListener("play", function () {
+        if (!setupAudio()) return;
+        cancelAnimationFrame(animationFrame);
+        animate();
+    });
+
+    player.addEventListener("pause", function () {
+        cancelAnimationFrame(animationFrame);
+        bars.forEach(bar => bar.style.height = "5px");
+    });
+
+    player.addEventListener("ended", function () {
+        cancelAnimationFrame(animationFrame);
+    });
+})();
+</script>
+
 
 <style>
 .sk-player-category{color:#f5d778;font-size:13px;font-weight:700;letter-spacing:1px;margin:12px 0 4px;text-shadow:0 0 8px rgba(255,190,40,.65)}
