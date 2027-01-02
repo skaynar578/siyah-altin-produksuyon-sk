@@ -273,21 +273,8 @@ box-shadow:0 0 18px rgba(212,175,55,0.35);
 color:#f5d77b;
 ">
 
-<div style="font-size:18px;font-weight:bold;margin-bottom:12px;">
-🎵 SİYAH ALTIN TANITIM ŞARKISI 🎵
-</div>
-
-<audio id="skIntroMusic"
-autoplay
-playsinline
-controls
-preload="auto"
-style="width:100%;max-width:500px;">
-
-<source src="SİYAH.ALTIN.TANITIM ŞARKISI.mp3" type="audio/mpeg">
-
-Tarayıcınız ses oynatmayı desteklemiyor.
-
+<audio id="skIntroMusic" autoplay loop preload="auto">
+    <source src="SİYAH.ALTIN.TANITIM ŞARKISI.mp3" type="audio/mpeg">
 </audio>
 
 <script>
@@ -297,12 +284,10 @@ Tarayıcınız ses oynatmayı desteklemiyor.
     music.volume = 1;
 
     music.play().catch(function(){
-        console.log("Otomatik oynatma engellendi. Oynat tuşuna basın.");
+        console.log("Tarayıcı otomatik müziği engelledi.");
     });
 })();
 </script>
-
-</div>
 
  
 <script>
