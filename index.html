@@ -1,25 +1,274 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BLACK GOLD PRODUCTION 2026 </title>
 
-<div style="
-background:linear-gradient(135deg,#17100d,#302116);
-border:1px solid rgba(212,175,55,0.65);
-border-radius:8px;
-padding:11px 10px;
-margin:12px auto;
-max-width:850px;
+<style>
+body{
+margin:0;
+    font-family:Arial, Helvetica, sans-serif;
+    background:#0b0b0b;
+    color:#d4af37;
+    text-align:center;
+}
+header{ padding:25px 15px; position:relative; }
+.sub{
+    font-size:18px;
+    font-weight:bold;
+    margin:6px 0;
+}
+.header-main-title{
+    font-size:38px;
+    font-weight:900;
+    letter-spacing:8px;
+    margin-bottom:5px;
+    color:#ffd700;
+    text-shadow: 0 0 15px #ffd700;
+    max-width:90%;
+    margin-left:auto;
+    margin-right:auto;
+}
+.header-sub-title{
+    font-size:28px;
+    font-weight:700;
+    margin-bottom:5px;
+    color:#ffd700;
+    text-shadow: 0 0 8px #ffd700;
+}
+.professional-title{
+    font-size:32px;
+    font-weight:800;
+    margin-bottom:15px;
+    color:#ffd700;
+    text-shadow:0 0 12px #ffd700,0 0 22px #ffd700;
+}
+.sk-title{
+    font-size:32px; 
+    font-weight:500;
+    color:#ffd700;
+    text-shadow:0 0 4px #ffd700, 0 0 8px #ffd700; 
+    margin:10px auto 15px auto;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:6px; 
+}
+.sk-s, .sk-k{ display:inline-block; }
+.language-switch{
+    position:absolute;
+    top:15px;
+    right:20px;
+    font-weight:bold;
+    font-size:14px;
+}
+.language-switch span{
+    cursor:pointer;
+    margin:0 5px;
+    text-decoration:underline;
+}
+.language-switch span:hover{ color:#ffd700; }
+.player-box-container{
+    max-width:450px;
+    margin:50px auto 20px auto;
+}
+.player-description{
+    font-weight:bold;
+    font-size:16px;
+    color:#ffd700;
+    text-transform:uppercase;
+    text-shadow:0 0 8px #ffd700;
+    margin-bottom:10px;
+}
+.player-box{
+    border:1px solid #d4af37;
+    padding:20px;
+    border-radius:14px;
+    box-shadow:0 0 20px rgba(212,175,55,0.3);
+    transition:0.3s, box-shadow 0.5s;
+}
+.player-box.playing{ animation:playerGlow 1s infinite alternate; }
+#nowPlaying{ font-weight:bold; margin-bottom:10px; transition:0.3s; }
+audio{ width:100%; height:32px; }
+.category{
+    margin:20px auto;
+    max-width:420px;
+    border:1px solid #d4af37;
+    padding:12px;
+    border-radius:12px;
+    box-shadow:0 0 15px rgba(212,175,55,0.1);
+    transition:0.3s;
+}
+.category:hover{ box-shadow:0 0 25px rgba(212,175,55,0.25); }
+.category h3{
+    cursor:pointer;
+    margin:0;
+    display:flex;
+    align-items:center;
+    gap:6px;
+    font-weight:bold;
+}
+.track-list{
+    display:none;
+    margin-top:10px;
+    animation:fadeInList 0.4s ease-in-out;
+}
+.track-list div{
+    padding:6px;
+    cursor:pointer;
+    border-bottom:1px solid #333;
+    display:flex;
+    align-items:center;
+    gap:6px;
+}
+.track-list div:hover{
+    background:#1a1a1a;
+    transform:translateX(3px);
+    transition:0.3s;
+}
+footer{
+    padding:25px 15px;
+    font-size:14px;
+    line-height:1.6;
+    max-width:900px;
+    margin:30px auto 0 auto;
+    text-align:left;
+}
+footer p{ margin:6px 0; }
+footer .description{ font-size:13px; color:#f0e68c; }
+footer .contacts{ font-weight:bold; font-size:16px; }
+footer .contacts span.year{
+    font-weight:900;
+    color:#ffd700;
+    margin-left:8px;
+}
+.fixed-buttons{
+    position:fixed;
+    bottom:20px;
+    right:20px;
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+    z-index:999;
+}
+.fixed-buttons a{
+    text-decoration:none;
+    padding:10px 14px;
+    border-radius:6px;
+    font-weight:bold;
+    font-size:14px;
+    color:#0b0b0b;
+    transition:0.3s;
+}
+.fixed-buttons a:hover{
+    box-shadow:0 0 15px #d4af37;
+    transform:scale(1.05);
+}
+.whatsapp-btn{ background:#25D366; }
+.message-btn{ background:#d4af37; }
+@keyframes fadeInList{
+    from{opacity:0; transform:translateY(-10px);}
+    to{opacity:1; transform:translateY(0);}
+}
+@keyframes shakeIcon{
+    0%{transform:rotate(0deg);}
+    25%{transform:rotate(10deg);}
+    50%{transform:rotate(-10deg);}
+    75%{transform:rotate(10deg);}
+    100%{transform:rotate(0);}
+}
+@keyframes playerGlow{
+    0%{box-shadow:0 0 20px rgba(212,175,55,0.5);}
+    50%{box-shadow:0 0 35px rgba(212,175,55,0.8);}
+    100%{box-shadow:0 0 50px rgba(212,175,55,1);}
+}
+.icon-shake{ display:inline-block; animation:shakeIcon 0.6s ease; }
+</style>
+</head>
+
+<body>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial;
+    background:#0f0f0f;
+    color:white;
+
+}
+
+@keyframes slide{
+    from{transform:translateX(100px); opacity:0;}
+    to{transform:translateX(0); opacity:1;}
+}
+</style>
+
+
+<p style="text-align:center; color:#d4af37; font-weight:bold;">
+  YENİ ŞARKILAR İÇİN TAKİP EDİN
+  <br>
+
+  <a href="https://www.tiktok.com/@serkan_kaynar" target="_blank" rel="noopener noreferrer" style="color:#d4af37;text-decoration:none;font-weight:bold;">
+    🎵 TikTok
+  </a>
+  &nbsp; | &nbsp;
+
+  <a href="https://www.facebook.com/skaynar026?locale=tr_TR" target="_blank" rel="noopener noreferrer" style="color:#d4af37;text-decoration:none;font-weight:bold;">
+    Facebook
+  </a>
+  &nbsp; | &nbsp;
+
+  <a href="https://www.instagram.com/serkankaynar2026/" target="_blank" rel="noopener noreferrer" style="color:#d4af37;text-decoration:none;font-weight:bold;">
+    Instagram
+  </a>
+  &nbsp; | &nbsp;
+
+  <a href="https://www.youtube.com/@siyah-altin-m%C3%BCzik-produksiyon" target="_blank" rel="noopener noreferrer" style="color:#d4af37;text-decoration:none;font-weight:bold;">
+    YouTube
+  </a>
+</p>
+
+</a>
+    İLETİŞİM 
+    <a href="https://mail.google.com/mail/?view=cm&fs=1&to=siyahaltin.com%40gmail.com&su=Lisans%20ve%20devir%20i%C3%A7in%20ileti%C5%9Fim" target="_blank" rel="noopener noreferrer" style="color:#d4af37;font-weight:bold;text-decoration:underline;">siyahaltin.com@gmail.com</a></p><br><div style="
+background:linear-gradient(135deg,#160d20,#493018,#17100a);
+border:1px solid #d4af37;
+border-radius:10px;
+padding:16px 12px;
+margin:15px 0;
 text-align:center;
-box-shadow:0 2px 8px rgba(212,175,55,0.12);
-color:#d4af37;
-font-size:14px;
+box-shadow:0 0 12px rgba(212,175,55,0.25);
+color:#f5d77b;
+font-size:17px;
 font-weight:bold;
-letter-spacing:0.5px;
-line-height:1.7;
+letter-spacing:0.8px;
+line-height:1.9;
 ">
 ✨ SADECE SİYAH ALTIN'DA ✨<br>
-<span style="color:#eee1c5;font-size:13px;font-weight:500;">
+<span style="color:#fff2cf;font-size:16px;font-weight:600;">
 Tanıtım paylaşımları dışında eserlerimin tamamına yalnızca Siyah Altın Prodüksiyon üzerinden ulaşabilirsiniz.
 </span>
 </div>
 
+ 
+<script>
+
+
+</script>
+
+<header>
+    <div class="language-switch">
+        <span onclick="setLanguage('tr')">TR</span> | 
+        <span onclick="setLanguage('en')">EN</span>
+    </div>
+    <h1 class="header-main-title">
+        <span style="text-transform:capitalize;">Siyah Altın müzik </span><span style="text-transform:uppercase;">P</span>rodüksiyon 2026
+    </h1>
+<div class="sk-title">
+    <span class="sk-s">S</span>
+    <span class="sk-k"> K</span>
+</div>
 
 <div class="professional-title" style="
     text-align:center;
